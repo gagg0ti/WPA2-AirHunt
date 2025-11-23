@@ -1,0 +1,78 @@
+# Server-side configuration - WPA2 Handshake Processing and Cracking
+
+# File monitoring settings
+monitoring:
+  watch_directory: "./uploads"          # Directory to monitor (current directory)
+  poll_interval: 5                      # Seconds between scans
+  file_complete_check: 2                # Seconds to ensure file complete
+  processed_dir: "./processed"          # Processed files (current directory)
+  cracked_dir: "./cracked"              # Cracked passwords (current directory)
+
+# Password cracking settings
+cracking:
+  enabled: true
+  tool: "hashcat"                       # "hashcat" or "aircrack-ng"
+  hashcat_binary: "/usr/bin/hashcat"
+  aircrack_binary: "/usr/bin/aircrack-ng"
+  
+  # Wordlists (tried in order)
+  wordlists:
+    - name: "rockyou"
+      path: "./wordlists/rockyou.txt"
+      enabled: true
+      priority: 1
+    - name: "common_passwords"
+      path: "./wordlists/common_passwords.txt"
+      enabled: true
+      priority: 2
+    - name: "custom_wordlist"
+      path: "./wordlists/custom_wordlist.txt"
+      enabled: true
+      priority: 3
+  
+  rules_file: ""                        # Optional: hashcat rules
+  max_concurrent_jobs: 2                # Max concurrent cracking jobs
+  job_timeout: 3600                     # Timeout per job (seconds)
+  max_attempts_per_file: 3              # Max wordlist attempts per file
+  hashcat_mode: 22000                   # WPA2 handshake mode
+  hashcat_optimization: "-O"
+  hashcat_workload: "2"
+
+# CSV metadata synchronization
+csv_sync:
+  enabled: true
+  metadata_file: "./metadata.csv"       # Metadata CSV (current directory)
+  sync_method: "sftp"                   # "sftp" or "filesystem"
+  sync_interval: 30                     # Seconds between syncs
+  sync_on_file_received: true           # Sync when file received
+  backup_enabled: true
+  backup_dir: "./backups"               # Backups (current directory)
+  
+  # SFTP settings for CSV sync (if using SFTP)
+  sftp:
+    host: "sftp.example.com"
+    port: 22
+    username: "upload_user"
+    key_file: "~/.ssh/id_rsa"
+    remote_metadata_file: "/uploads/metadata.csv"
+    known_hosts_file: "~/.ssh/known_hosts"
+
+# Paths (all relative to current directory)
+paths:
+  uploads_dir: "./uploads"              # Incoming files (current directory)
+  processed_dir: "./processed"          # Processed files (current directory)
+  cracked_dir: "./cracked"              # Cracked passwords (current directory)
+  wordlists_dir: "./wordlists"          # Wordlists (current directory)
+  logs_dir: "./logs"                    # Logs (current directory)
+
+# Logging
+logging:
+  level: "INFO"
+  console: true
+  file: true
+  file_path: "./logs/server.log"        # Log file (current directory)
+  max_bytes: 10485760
+  backup_count: 5
+
+
+
