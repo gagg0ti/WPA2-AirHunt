@@ -1,0 +1,1 @@
+timestamp,ssid,bssid,channel,signal_dbm,client_mac,capture_file,valid_handshake,latitude,longitude,geo_source,geo_accuracy,uploaded,upload_status,status

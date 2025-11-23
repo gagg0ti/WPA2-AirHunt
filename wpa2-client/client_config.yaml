@@ -1,0 +1,111 @@
+# Client-side configuration - WPA2 Handshake Capture
+
+# Wireless interface (can be overridden via command line)
+interface: "wlan0mon"
+
+# Whitelisted SSIDs to target
+whitelisted_ssids:
+  - "Home"
+  - "TARGET-NETWORK-2"
+  - "TARGET-NETWORK-3"
+
+# Scanning settings
+scanning:
+  scan_interval: 30              # Seconds between scan cycles
+  scan_duration: 30             # Seconds per scan cycle
+  channels: "all"               # "all" or list: [1, 6, 11]
+  signal_threshold: -70         # Minimum signal strength (dBm)
+
+# Deauthentication settings
+deauth:
+  packets: 10                   # Number of deauth packets
+  wait_after_deauth: 10        # Seconds to wait after deauth
+  deauth_one_client: true       # Deauth one client at a time
+
+# Capture settings
+capture:
+  timeout: 60                   # Seconds to capture after deauth (increased for better handshake capture)
+  setup_delay: 2                # Seconds to wait after starting capture before deauth
+  validate_immediately: true    # Validate handshake immediately
+  retry_on_failure: true        # Retry if capture fails
+  max_retries: 5                # Maximum retries per BSSID
+  retry_cooldown: 30            # Seconds between retries
+
+# Geolocation settings (Enhanced for mobile/Nethunter)
+geolocation:
+  enabled: true
+  auto_detect: true                    # Auto-detect device type
+  provider: "auto"                     # "auto", "android", "gpsd", "ipapi", "disabled"
+  
+  # Auto-detection fallback order
+  fallback_order:
+    - "android"                        # Android/Nethunter GPS/Network
+    - "gpsd"                           # GPS daemon (Linux with GPS)
+    - "ipapi"                          # IP-based (fallback)
+  
+  # Android/Nethunter settings
+  android:
+    use_gps: true                      # Use GPS if available
+    use_network: true                  # Use network location if GPS unavailable
+    min_accuracy: 100                  # Minimum accuracy in meters
+    timeout: 10                        # Timeout in seconds
+  
+  # GPSD settings (Linux with GPS device)
+  gpsd:
+    host: "127.0.0.1"
+    port: 2947
+    timeout: 5
+    min_satellites: 4                  # Minimum satellites for good fix
+  
+  # IP-based geolocation (fallback)
+  ipapi:
+    service: "ipapi.co"                # "ipapi.co", "ip-api.com"
+    timeout: 5
+    cache_duration: 60                 # Cache location for 60 seconds
+  
+  # General settings
+  cache_duration: 60                   # Cache location for X seconds
+  retry_on_failure: true               # Retry if geolocation fails
+  max_retries: 3                       # Maximum retries
+  log_errors: true                     # Log geolocation errors
+  show_errors: true                    # Show error messages to user
+
+# Metadata logging
+metadata:
+  file: "./metadata.csv"              # Metadata CSV (current directory)
+  log_all_attempts: true              # Log even failed attempts
+
+# SFTP upload settings
+sftp:
+  enabled: true                       # Enable automatic upload
+  host: "sftp.example.com"
+  port: 22
+  username: "upload_user"
+  key_file: "~/.ssh/id_rsa"          # SSH key file
+  password: ""                        # Optional: password (if no key)
+  remote_dir: "/uploads/handshakes"
+  remote_metadata_dir: "/uploads"     # Directory for metadata.csv
+  known_hosts_file: "~/.ssh/known_hosts"
+  strict_host_key_checking: true
+  connection_timeout: 30
+  retry_interval: 30                  # Seconds between retry attempts
+  upload_timeout: 300                 # Timeout for file upload
+  auto_upload: true                   # Upload immediately after capture
+  upload_metadata: true               # Upload metadata.csv periodically
+
+# Paths (all relative to current directory)
+paths:
+  captures_dir: "./captures"          # Capture files (current directory)
+  logs_dir: "./logs"                  # Logs (current directory)
+
+# Logging
+logging:
+  level: "INFO"                       # DEBUG, INFO, WARNING, ERROR
+  console: true
+  file: true
+  file_path: "./logs/client.log"      # Log file (current directory)
+  max_bytes: 10485760                 # 10MB
+  backup_count: 5
+
+
+
