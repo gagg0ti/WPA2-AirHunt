@@ -8,7 +8,7 @@ Single script for scanning, deauthentication, capture, geolocation, and SFTP upl
 - **Filtering**: Filters by whitelisted SSIDs from config
 - **Deauthentication**: Deauths clients on whitelisted networks
 - **Capture**: Captures 4-way handshake
-- **Validation**: Validates handshake immediately (cap2hccapx)
+- **Validation**: Validates handshake immediately (hcxpcapngtool)
 - **Geolocation**: Gets location (Android/Nethunter GPS, GPSD, or IP-based)
 - **Metadata Logging**: Logs to CSV with all details
 - **SFTP Upload**: Uploads files to server automatically (background thread)
@@ -20,7 +20,7 @@ Single script for scanning, deauthentication, capture, geolocation, and SFTP upl
 3. **Root/sudo access** (for packet capture)
 4. **Required tools**:
    - `aircrack-ng` suite (airodump-ng, aireplay-ng)
-   - `cap2hccapx` (for handshake validation)
+   - `hcxpcapngtool` (for handshake validation, part of hcxtools)
 
 ## Installation
 
@@ -29,13 +29,16 @@ Single script for scanning, deauthentication, capture, geolocation, and SFTP upl
 pip install -r requirements.txt
 ```
 
-2. Install aircrack-ng tools:
+2. Install aircrack-ng and hcxtools:
 ```bash
 # Ubuntu/Debian
-sudo apt-get install aircrack-ng
+sudo apt-get install aircrack-ng hcxtools
 
-# Install cap2hccapx (usually comes with hashcat-utils)
-# Or download from: https://github.com/hashcat/hashcat-utils
+# OR install hcxtools from source:
+# git clone https://github.com/ZerBea/hcxtools.git
+# cd hcxtools
+# make
+# sudo make install
 ```
 
 3. Configure `client_config.yaml`:

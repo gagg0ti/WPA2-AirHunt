@@ -11,9 +11,7 @@ monitoring:
 # Password cracking settings
 cracking:
   enabled: true
-  tool: "hashcat"                       # "hashcat" or "aircrack-ng"
   hashcat_binary: "/usr/bin/hashcat"
-  aircrack_binary: "/usr/bin/aircrack-ng"
   
   # Wordlists (tried in order)
   wordlists:
@@ -38,25 +36,6 @@ cracking:
   hashcat_optimization: "-O"
   hashcat_workload: "2"
 
-# CSV metadata synchronization
-csv_sync:
-  enabled: true
-  metadata_file: "./metadata.csv"       # Metadata CSV (current directory)
-  sync_method: "sftp"                   # "sftp" or "filesystem"
-  sync_interval: 30                     # Seconds between syncs
-  sync_on_file_received: true           # Sync when file received
-  backup_enabled: true
-  backup_dir: "./backups"               # Backups (current directory)
-  
-  # SFTP settings for CSV sync (if using SFTP)
-  sftp:
-    host: "sftp.example.com"
-    port: 22
-    username: "upload_user"
-    key_file: "~/.ssh/id_rsa"
-    remote_metadata_file: "/uploads/metadata.csv"
-    known_hosts_file: "~/.ssh/known_hosts"
-
 # Paths (all relative to current directory)
 paths:
   uploads_dir: "./uploads"              # Incoming files (current directory)
@@ -64,6 +43,7 @@ paths:
   cracked_dir: "./cracked"              # Cracked passwords (current directory)
   wordlists_dir: "./wordlists"          # Wordlists (current directory)
   logs_dir: "./logs"                    # Logs (current directory)
+  metadata_file: "./metadata.csv"       # Metadata CSV (current directory)
 
 # Logging
 logging:

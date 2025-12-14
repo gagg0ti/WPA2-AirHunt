@@ -1,6 +1,6 @@
 # WPA2 Handshake Processing Server
 
-Single script for monitoring incoming handshake files, cracking passwords, and CSV synchronization.
+Single script for monitoring incoming handshake files and cracking passwords.
 
 ## Features
 
@@ -16,7 +16,7 @@ Single script for monitoring incoming handshake files, cracking passwords, and C
 2. **Python 3.7+**
 3. **Required tools**:
    - `hashcat` (recommended) or `aircrack-ng`
-   - `cap2hccapx` (for handshake validation and conversion)
+   - `hcxpcapngtool` (for handshake validation and conversion, part of hcxtools)
 
 ## Installation
 
@@ -25,13 +25,16 @@ Single script for monitoring incoming handshake files, cracking passwords, and C
 pip install -r requirements.txt
 ```
 
-2. Install hashcat (recommended):
+2. Install hashcat and hcxtools:
 ```bash
 # Ubuntu/Debian
-sudo apt-get install hashcat
+sudo apt-get install hashcat hcxtools
 
-# Install cap2hccapx (usually comes with hashcat-utils)
-# Or download from: https://github.com/hashcat/hashcat-utils
+# OR install hcxtools from source:
+# git clone https://github.com/ZerBea/hcxtools.git
+# cd hcxtools
+# make
+# sudo make install
 ```
 
 3. Add wordlists to `./wordlists/` directory:
@@ -48,7 +51,6 @@ sudo apt-get install hashcat
 ## Usage
 
 1. Run server:
-```bash
 python server.py
 ```
 
@@ -88,13 +90,6 @@ The server tries wordlists in priority order:
 3. Third wordlist (e.g., custom_wordlist.txt)
 4. (Continues until password found or all wordlists tried)
 
-## CSV Synchronization
-
-The server syncs metadata CSV with the client:
-- Downloads client CSV via SFTP (if enabled)
-- Merges changes (server fields take precedence)
-- Uploads updated CSV back to client
-- Backs up CSV before sync
 
 ## Notes
 
